@@ -1,0 +1,4 @@
+objs/
+ft_ping
+*.o
+.DS_Store
