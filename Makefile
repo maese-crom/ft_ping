@@ -8,14 +8,14 @@ INCLUDES	= -Iincludes
 SRCS_DIR	= srcs
 OBJS_DIR	= objs
 
-SRCS		= main.c
+SRCS		= main.c setup.c printers.c stats.c packet_manager.c
 
 OBJS		= $(addprefix $(OBJS_DIR)/, $(SRCS:.c=.o))
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -lm
 
 $(OBJS_DIR)/%.o: $(SRCS_DIR)/%.c | $(OBJS_DIR)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
